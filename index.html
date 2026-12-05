@@ -164,17 +164,26 @@
       font-size: 1.05rem;
     }
 
-    .featured-venture {
-      background: var(--card-bg);
-      padding: 2.75rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    .ventures-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
       margin-bottom: 2rem;
     }
 
-    .featured-venture .badge {
+    .venture-card {
+      background: var(--card-bg);
+      padding: 2.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .venture-card .badge {
       display: inline-block;
+      align-self: flex-start;
       background-color: #eff6ff;
       color: var(--navy);
       font-size: 0.8rem;
@@ -187,38 +196,38 @@
       border: 1px solid #bfdbfe;
     }
 
-    .featured-venture h3 {
+    .venture-card h3 {
       font-family: var(--font-serif);
       color: var(--navy);
-      font-size: 1.65rem;
+      font-size: 1.5rem;
       margin-bottom: 1rem;
     }
 
-    .featured-venture p {
+    .venture-card p {
       color: var(--text-dark);
-      font-size: 1.02rem;
-      margin-bottom: 1.5rem;
+      font-size: 1rem;
+      margin-bottom: 1rem;
     }
 
     .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-      padding-top: 2rem;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      margin-top: auto;
+      padding-top: 1.5rem;
       border-top: 1px solid var(--border);
     }
 
     .pillar-item h4 {
       font-family: var(--font-serif);
       color: var(--bg-dark);
-      font-size: 1.12rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
     }
 
     .pillar-item p {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin-bottom: 0;
     }
 
@@ -282,12 +291,16 @@
       color: #64748b;
     }
 
-    /* Mobile Responsive */
+    /* Mobile / Tablet Responsive */
+    @media (max-width: 768px) {
+      .ventures-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 640px) {
       .hero h1 { font-size: 2rem; }
       nav ul { gap: 0.8rem; font-size: 0.85rem; }
       .nav-container { flex-direction: column; gap: 0.75rem; }
-      .featured-venture { padding: 1.75rem; }
+      .venture-card { padding: 1.75rem; }
     }
   </style>
 </head>
@@ -313,7 +326,7 @@
   <section id="home" class="hero">
     <div class="hero-content">
       <h1>Innovating for Generations.<br />Empowering Everyday Connection.</h1>
-      <p>Freedom Hubs LLC is a technology development firm dedicated to building secure, human-centered AI platforms and mobile applications that enhance daily well-being, support independent living, and strengthen vital connections.</p>
+      <p>Freedom Hubs LLC is a multi-venture firm dedicated to building secure, human-centered AI platforms, mobile applications, and reliable commercial solutions that enhance daily well-being and support lasting operations.</p>
       <a href="#ventures" class="btn">Explore Our Solutions</a>
     </div>
   </section>
@@ -323,9 +336,9 @@
     <div class="container">
       <h2 class="section-title">The Freedom Hubs Vision</h2>
       <div class="mission-text">
-        <p>At Freedom Hubs LLC, we believe technology should serve people with clarity, dignity, and reliability. In an increasingly complex digital landscape, our goal is to design intelligent tools that simplify daily routines and foster meaningful human connection.</p>
-        <p>Our mission is to architect, develop, and scale purpose-built software ventures that solve real-world challenges. Through accessible AI-driven mobile applications and proactive digital companion platforms, we empower individuals, families, and care networks to stay seamlessly connected and supported every day.</p>
-        <p>Every platform we build is engineered around three non-negotiable standards: uncompromising data security, intuitive accessibility, and dependable real-world performance.</p>
+        <p>At Freedom Hubs LLC, we believe technology and commerce should serve people with clarity, dignity, and reliability. In a rapidly evolving global landscape, our goal is to build practical tools and structured business operations that simplify daily routines and foster meaningful connection.</p>
+        <p>Our mission is to architect, develop, and scale purpose-built ventures that solve real-world challenges. Through accessible AI-driven mobile applications and disciplined commercial initiatives, we empower individuals, families, and organizations to stay connected and supported every day.</p>
+        <p>Every initiative we pursue is guided by three non-negotiable standards: uncompromising integrity and security, intuitive accessibility, and dependable real-world execution.</p>
       </div>
     </div>
   </section>
@@ -334,26 +347,48 @@
   <section id="ventures" class="ventures">
     <div class="container">
       <h2 class="section-title">A Portfolio of Focused Solutions</h2>
-      <p class="ventures-intro">We operate on a simple principle: specialize to excel. Freedom Hubs LLC develops dedicated, mission-driven digital platforms under its corporate umbrella—ensuring deep domain focus, rigorous engineering, and enterprise-grade reliability.</p>
+      <p class="ventures-intro">We operate on a simple principle: specialize to excel. Freedom Hubs LLC develops dedicated, mission-driven initiatives under its corporate umbrella—ensuring deep domain focus, disciplined execution, and consistent standards.</p>
       
-      <div class="featured-venture">
-        <span class="badge">Core Technology Division</span>
-        <h3>Digital Connectivity &amp; AI Mobile Applications</h3>
-        <p>We design and deploy intelligent mobile platforms and conversational AI applications built to enhance daily life, streamline personal wellness management, and provide reliable peace of mind for individuals and their loved ones.</p>
-        <p>Flagship initiatives—including <strong>Aura Daily Companion</strong>—combine natural voice interaction, automated daily check-ins, and privacy-first architecture to deliver accessible, responsive support tailored to everyday routines.</p>
-        
-        <div class="pillars-grid">
-          <div class="pillar-item">
-            <h4>Proactive Daily Support</h4>
-            <p>Automated, intuitive check-in workflows and personalized reminders designed to promote independence, consistency, and daily well-being.</p>
+      <div class="ventures-grid">
+        <div class="venture-card">
+          <span class="badge">Digital &amp; AI Division</span>
+          <h3>Digital Connectivity &amp; AI Mobile Applications</h3>
+          <p>We design and deploy intelligent mobile platforms and conversational applications built to enhance daily life, streamline personal routines, and provide reliable support for individuals and their loved ones.</p>
+          
+          <div class="pillars-grid">
+            <div class="pillar-item">
+              <h4>Proactive Daily Support</h4>
+              <p>Automated, intuitive workflows and reminders designed to promote independence, consistency, and everyday well-being.</p>
+            </div>
+            <div class="pillar-item">
+              <h4>Human-Centered AI Design</h4>
+              <p>Accessible, low-friction interfaces built for ease of use across varying comfort levels with modern technology.</p>
+            </div>
+            <div class="pillar-item">
+              <h4>Trusted Care Connectivity</h4>
+              <p>Permission-based communication channels that keep families and support networks informed while respecting user autonomy.</p>
+            </div>
           </div>
-          <div class="pillar-item">
-            <h4>Human-Centered AI Design</h4>
-            <p>Conversational, low-friction interfaces built for effortless accessibility across all comfort levels with modern mobile technology.</p>
-          </div>
-          <div class="pillar-item">
-            <h4>Trusted Care Connectivity</h4>
-            <p>Seamless, permission-based communication bridges that keep families, caregivers, and support networks informed without compromising user autonomy.</p>
+        </div>
+
+        <div class="venture-card">
+          <span class="badge">Commercial Trade Division</span>
+          <h3>Global Commerce &amp; Trade</h3>
+          <p>Expanding Freedom Hubs LLC's multi-venture footprint into general import and export operations built on transparency, compliance, and dependable logistics.</p>
+          
+          <div class="pillars-grid">
+            <div class="pillar-item">
+              <h4>Cross-Border Execution</h4>
+              <p>Structured import and export coordination focused on clear documentation, commercial alignment, and timely delivery.</p>
+            </div>
+            <div class="pillar-item">
+              <h4>Vetted Partner Alignment</h4>
+              <p>Collaborative relationships with established suppliers, distributors, and service providers across regional and international markets.</p>
+            </div>
+            <div class="pillar-item">
+              <h4>Regulatory &amp; Operational Discipline</h4>
+              <p>Processes built around compliance awareness, transparent terms, and accountable supply chain standards.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -364,12 +399,12 @@
   <section id="governance" class="governance">
     <div class="container">
       <h2 class="section-title">Corporate Governance</h2>
-      <p>Freedom Hubs LLC is professionally managed and strategically led to maximize operational excellence, security compliance, and long-term stability. Across all software initiatives, our teams operate under a unified framework of shared corporate values: Integrity, Security, and Innovation.</p>
-      <p>This governance model combines agile product engineering with the robust legal, compliance, and financial infrastructure of the parent LLC—ensuring strict accountability and consistent quality standards across every platform we deliver.</p>
+      <p>Freedom Hubs LLC is professionally managed and strategically led to maximize operational excellence, compliance discipline, and long-term stability. Across all business initiatives, our operations follow a unified framework of shared corporate values: Integrity, Security, and Innovation.</p>
+      <p>This governance model pairs focused execution within each specialized area with the legal, compliance, and financial structure of the parent LLC—ensuring clear accountability and consistent standards across the organization.</p>
       
       <div class="promise-box">
         <h2 class="section-title" style="text-align: left; font-size: 1.6rem; margin-bottom: 0.75rem;">A Foundation of Trust &amp; Reliability</h2>
-        <p style="margin-bottom: 0;">We recognize that organizations and families place immense trust in the digital tools they rely on each day. Freedom Hubs LLC is built to honor that trust—combining disciplined software engineering with a deep commitment to user privacy, accessibility, and enduring service quality.</p>
+        <p style="margin-bottom: 0;">We recognize that clients, partners, and families place real trust in the platforms and commercial relationships they rely on. Freedom Hubs LLC is built to honor that trust—combining disciplined execution with a commitment to transparency, security, and enduring service quality.</p>
       </div>
     </div>
   </section>
